@@ -1,0 +1,33 @@
+{% extends "students/base.html" %}
+{% block title %}Add Student | Student Portal{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+ <div class="col-lg-9 col-xl-8">
+  <div class="page-heading mb-4">
+   <div><p class="eyebrow mb-1">STUDENT PORTAL</p><h1 class="h2 mb-1">Student Registration</h1>
+   <p class="text-secondary mb-0">Enter the student details in the form below.</p></div>
+   <a class="btn btn-outline-primary" href="{% url 'student_list' %}">View Students</a>
+  </div>
+  <section class="panel">
+   <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="row g-3">
+    {% for field in form %}
+      <div class="{% if field.name == 'address' %}col-12{% else %}col-md-6{% endif %}">
+       <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+       {{ field }}
+       {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+       {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+    </div>
+    {% if form.non_field_errors %}<div class="alert alert-danger mt-3">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <button class="btn btn-primary px-4" type="submit">Save Student</button>
+      <a class="btn btn-light px-4" href="{% url 'student_list' %}">Cancel</a>
+    </div>
+   </form>
+  </section>
+ </div>
+</div>
+{% endblock %}

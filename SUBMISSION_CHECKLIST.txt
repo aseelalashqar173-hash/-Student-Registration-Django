@@ -1,0 +1,9 @@
+SUBMISSION CHECKLIST
+1. Install dependencies and run migrations using the README instructions.
+2. Start the server and open http://127.0.0.1:8000/add/.
+3. Enter a sample student and upload a real JPG or PNG image.
+4. Capture the registration form page for screenshot 1.
+5. After saving, capture the student table at http://127.0.0.1:8000/ for screenshot 2.
+6. Push this project folder to your own GitHub repository and submit its URL.
+
+Screenshots and a GitHub URL are intentionally not fabricated or embedded. They must come from your own running instance and repository.

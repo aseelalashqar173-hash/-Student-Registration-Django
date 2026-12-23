@@ -1,0 +1,38 @@
+{% extends "students/base.html" %}
+{% block title %}Student Records | Student Portal{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+ <div><p class="eyebrow mb-1">STUDENT PORTAL</p><h1 class="h2 mb-1">Registered Students</h1>
+ <p class="text-secondary mb-0">Student information stored in the database.</p></div>
+ <a class="btn btn-primary px-4" href="{% url 'student_create' %}">+ Add New Student</a>
+</div>
+<section class="panel p-0 overflow-hidden">
+ <div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+   <thead><tr>
+    <th>Name</th><th>University ID</th><th>National ID</th><th>Mobile Number</th>
+    <th>Address</th><th>Date of Birth</th><th>Image</th>
+   </tr></thead>
+   <tbody>
+   {% for student in students %}
+    <tr>
+     <td class="fw-semibold">{{ student.full_name }}</td>
+     <td>{{ student.university_id }}</td><td>{{ student.national_id }}</td>
+     <td>{{ student.mobile_number }}</td><td class="address-cell">{{ student.address }}</td>
+     <td class="text-nowrap">{{ student.date_of_birth|date:"d M Y" }}</td>
+     <td>{% if student.image %}<a href="{{ student.image.url }}" target="_blank" rel="noopener">
+       <img class="student-thumb" src="{{ student.image.url }}" alt="{{ student.full_name }}"></a>{% else %}—{% endif %}</td>
+    </tr>
+   {% empty %}
+    <tr><td colspan="7" class="text-center py-5">
+      <div class="empty-state"><div class="display-6 mb-2">👩‍🎓</div><h2 class="h5">No students registered yet</h2>
+      <p class="text-secondary mb-3">Add the first student to see their details here.</p>
+      <a class="btn btn-primary" href="{% url 'student_create' %}">Add New Student</a></div>
+    </td></tr>
+   {% endfor %}
+   </tbody>
+  </table>
+ </div>
+</section>
+<div class="text-secondary small mt-3">Total records: {{ students|length }}</div>
+{% endblock %}
